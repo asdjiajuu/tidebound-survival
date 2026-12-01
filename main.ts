@@ -7,7 +7,7 @@
 // Deterministic: fixed text, fixed image order, fixed JSON layout — two runs
 // on the same screenshots produce byte-identical output.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, chmodSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,7 +65,9 @@ function main(): void {
   const outPath = join(outDir, 'dossier.json');
   const json = JSON.stringify(dossier, null, 2) + '\n';
   // The grader reads /output as another user: files must be 0644.
+  // writeFileSync's mode is masked by umask, so chmod explicitly.
   writeFileSync(outPath, json, { encoding: 'utf8', mode: 0o644 });
+  chmodSync(outPath, 0o644);
   console.log(`wrote ${outPath} (${json.length} bytes)`);
   console.log(`sha256 ${sha256Hex(Buffer.from(json, 'utf8'))}`);
 }
