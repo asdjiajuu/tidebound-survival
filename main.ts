@@ -1,5 +1,6 @@
 // Tidebound — dossier builder (entrypoint).
-// Node 22 stdlib only. Reads screenshots/*.jpg and writes out/dossier.json
+// Node 22 stdlib only. Reads screenshots/*.jpg and writes dossier.json
+// to $MAKEFUN_OUTPUT_DIR (the grader's /output) or out/ for local runs,
 // in the makefun/dossier/v1 shape (see the kit's contracts/dossier.ts):
 //   { schema: "makefun/dossier/v1", cover: <index>, text: <string>,
 //     images: [{ name, media_type, sha256, base64 }] }
@@ -56,11 +57,15 @@ function main(): void {
     text: TEXT,
     images,
   };
-  const outDir = join(ROOT, 'out');
+  // Grader runs with /bot read-only and cwd /: never write next to the
+  // entrypoint. The grader provides MAKEFUN_OUTPUT_DIR=/output (empty,
+  // writable, mode 0777); fall back to a local out/ dir only for dev runs.
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(ROOT, 'out');
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, 'dossier.json');
   const json = JSON.stringify(dossier, null, 2) + '\n';
-  writeFileSync(outPath, json, 'utf8');
+  // The grader reads /output as another user: files must be 0644.
+  writeFileSync(outPath, json, { encoding: 'utf8', mode: 0o644 });
   console.log(`wrote ${outPath} (${json.length} bytes)`);
   console.log(`sha256 ${sha256Hex(Buffer.from(json, 'utf8'))}`);
 }
