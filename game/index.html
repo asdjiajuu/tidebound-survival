@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tidebound — Island Castaway Survival</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #06283d; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #wrap { position: relative; }
+  canvas { display: block; background: #1b7f9e; border-radius: 6px; touch-action: none; }
+  #errors { display: none; }
+  #touch-ui { position: absolute; inset: 0; pointer-events: none; display: none; }
+  @media (pointer: coarse) { #touch-ui { display: block; } }
+  #joy-base {
+    position: absolute; left: 18px; bottom: 18px; width: 120px; height: 120px;
+    border-radius: 50%; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.35);
+    pointer-events: auto; touch-action: none;
+  }
+  #joy-knob {
+    position: absolute; left: 35px; top: 35px; width: 50px; height: 50px;
+    border-radius: 50%; background: rgba(255,255,255,0.45);
+  }
+  .tbtn {
+    position: absolute; width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(0,0,0,0.45); color: #fff; border: 2px solid rgba(255,255,255,0.5);
+    font-size: 22px; font-weight: bold; pointer-events: auto; touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #btn-gather { right: 18px; bottom: 96px; }
+  #btn-attack { right: 96px; bottom: 24px; }
+  #btn-eat { right: 18px; bottom: 18px; }
+  #btn-start {
+    left: 50%; bottom: 90px; transform: translateX(-50%);
+    width: auto; height: 52px; padding: 0 26px; border-radius: 26px; font-size: 18px;
+  }
+  #mute-label {
+    position: absolute; bottom: 10px; right: 10px; z-index: 5;
+    background: rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 6px; padding: 4px 10px; font-size: 16px; cursor: pointer;
+  }
+  @media (pointer: coarse) { #mute-label { display: none; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <button id="mute-label" title="Mute (M)" onclick="document.getElementById('game').focus()">🔊</button>
+  <div id="touch-ui">
+    <div id="joy-base"><div id="joy-knob"></div></div>
+    <div class="tbtn" id="btn-gather">E</div>
+    <div class="tbtn" id="btn-attack">⚔</div>
+    <div class="tbtn" id="btn-eat">🍽</div>
+    <div class="tbtn" id="btn-start">▶ START</div>
+  </div>
+  <div id="errors"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
